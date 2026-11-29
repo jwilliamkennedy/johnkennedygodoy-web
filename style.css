@@ -1,0 +1,42 @@
+:root { --sans: "Avenir Next", Avenir, "Nunito Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Cormorant Garamond", Garamond, Georgia, serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: #000; font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.6; }
+a { color: inherit; }
+strong { font-weight: 600; }
+.site-header, main, .site-footer { max-width: 890px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.site-header { text-align: center; padding-top: 16px; }
+.site-name { display: block; font-family: var(--serif); font-weight: 400; font-size: 27px; line-height: 1.41; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; padding: 4px 0 8px; border-bottom: 1px solid #e6e6e6; font-size: 14px; }
+.site-header nav a { color: #404040; text-decoration: none; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: #191919; }
+main { padding-top: 22px; padding-bottom: 40px; min-height: 60vh; }
+main.wide { max-width: 1660px; }
+main.wide .open-link { max-width: 842px; margin-left: auto; margin-right: auto; }
+.bio { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: start; }
+.portrait { display: block; width: 100%; height: auto; }
+.contact { margin: 22px 0 0; }
+.bio-text p { margin: 0 0 1.5em; }
+.page-title { font-family: var(--serif); font-weight: 300; font-size: 48px; line-height: 1.2; margin: 0 0 8px; }
+.subtitle { margin: 0 0 14px; }
+.open-link { text-align: right; margin: 0 0 8px; }
+.open-link a { color: #404040; text-decoration: none; }
+.open-link a:hover { text-decoration: underline; }
+.pdf-pages { background: #525659; padding: 12px; min-height: 300px; }
+.pdf-pages canvas { display: block; width: 100%; height: auto; background: #fff; }
+.pdf-pages canvas + canvas { margin-top: 12px; }
+.video { position: relative; aspect-ratio: 16 / 9; margin-bottom: 36px; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.doc-text { display: grid; grid-template-columns: 1fr 322px; gap: 0 40px; align-items: start; }
+.doc-text img { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; aspect-ratio: 322 / 209; object-fit: cover; margin-top: 6px; }
+.doc-text p { grid-column: 1; }
+.doc-text p { margin: 0 0 1.5em; }
+.atlas { display: block; width: 100%; height: 813px; max-height: 85vh; border: 0; background: #f3f4f6; }
+.site-footer { text-align: center; font-size: 13px; padding-top: 18px; padding-bottom: 28px; border-top: 1px solid #e6e6e6; }
+@media (max-width: 720px) {
+  .bio { grid-template-columns: 1fr; }
+  .portrait { max-width: 340px; }
+  .page-title { font-size: 38px; }
+  .doc-text { display: block; }
+  .doc-text img { margin: 0 0 16px; }
+}
