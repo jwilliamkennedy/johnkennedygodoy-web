@@ -33,9 +33,6 @@ main { padding-bottom: 24px; min-height: 60vh; animation: settle .6s ease both; 
 @media (prefers-reduced-motion: reduce) { main { animation: none; } * { transition: none !important; } }
 .page-title { font-family: var(--serif); font-weight: 300; font-size: 46px; line-height: 1.15; margin: 0 0 6px; }
 .subtitle { margin: 0 0 28px; color: var(--muted); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
-.cv-download { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
-.cv-download a { color: var(--muted); }
-.cv-download a:hover { color: var(--ink); }
 
 /* About */
 .bio { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 76px; align-items: start; }
@@ -47,9 +44,9 @@ main { padding-bottom: 24px; min-height: 60vh; animation: settle .6s ease both; 
 .bio-text strong { font-weight: 400; }
 
 /* CV */
-.pdf-pages { min-height: 300px; }
-.pdf-pages canvas { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); }
-.pdf-pages canvas + canvas { margin-top: 24px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pdf-pages { min-height: 300px; background: #fff; border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); }
+.pdf-pages canvas { display: block; width: 100%; height: auto; }
 
 /* Documentary */
 .page-title + .video { margin-top: 28px; }
