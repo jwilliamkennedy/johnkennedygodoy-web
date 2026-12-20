@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,300;1,6..12,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=20261204a">
+  <link rel="stylesheet" href="/style.css?v=20261219a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -38,13 +38,13 @@
   </header>
   <main>
     <h1 class="page-title">CV</h1>
-    <p class="open-link"><a href="/assets/cv.pdf">Open PDF ↗</a></p>
+    <p class="cv-download"><a href="/assets/cv.pdf?v=20261219" download="John Kennedy Godoy CV.pdf">Download PDF</a></p>
     <div id="cv-pages" class="pdf-pages" aria-label="CV"></div>
     <script type="module">
       import * as pdfjs from "/vendor/pdfjs/pdf.min.mjs";
       pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
       const box = document.getElementById("cv-pages");
-      const pdf = await pdfjs.getDocument("/assets/cv.pdf").promise;
+      const pdf = await pdfjs.getDocument("/assets/cv.pdf?v=20261219").promise;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       for (let n = 1; n <= pdf.numPages; n++) {
         const page = await pdf.getPage(n);
