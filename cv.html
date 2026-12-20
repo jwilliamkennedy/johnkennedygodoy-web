@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,300;1,6..12,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=20261219d">
+  <link rel="stylesheet" href="/style.css?v=20261219e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="cv-page">
@@ -38,26 +38,56 @@
   </header>
   <main>
     <h1 class="visually-hidden">CV</h1>
-    <div id="cv-pages" class="pdf-pages" aria-label="CV" tabindex="0"></div>
+    <div id="cv-pages" class="pdf-pages" aria-label="CV"></div>
     <script type="module">
       import * as pdfjs from "/vendor/pdfjs/pdf.min.mjs";
       pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
-      // The CV scrolls inside a framed window; the site page itself stays one screen tall.
+      // The whole page scrolls normally. The header and footer stay put and a fixed
+      // frame marks the window, so the CV appears to scroll inside it.
       const box = document.getElementById("cv-pages");
+      const root = document.body;
+      const fit = () => {
+        const r = box.getBoundingClientRect();
+        root.style.setProperty("--head-h", document.querySelector(".site-header").offsetHeight + "px");
+        root.style.setProperty("--foot-h", document.querySelector(".site-footer").offsetHeight + "px");
+        root.style.setProperty("--frame-x", r.left + "px");
+        root.style.setProperty("--frame-w", r.width + "px");
+      };
+      fit();
+      addEventListener("resize", fit);
+      document.fonts?.ready.then(fit);
+
       const pdf = await pdfjs.getDocument("/assets/cv.pdf?v=20261219b").promise;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pages = [];
       for (let n = 1; n <= pdf.numPages; n++) {
         const page = await pdf.getPage(n);
         const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: (box.clientWidth / base.width) * dpr });
+        const sheet = document.createElement("div");
+        sheet.className = "sheet";
+        sheet.style.aspectRatio = base.width + " / " + base.height;
+        box.appendChild(sheet);
+        pages.push({ page, base, sheet, n });
+      }
+      fit();
+      const px = Math.min(box.clientWidth * Math.min(window.devicePixelRatio || 1, 2), 2000);
+      for (const { page, base, sheet, n } of pages) {
+        const viewport = page.getViewport({ scale: px / base.width });
         const canvas = document.createElement("canvas");
         canvas.width = viewport.width;
         canvas.height = viewport.height;
-        box.appendChild(canvas);
         await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        const blob = await new Promise(done => canvas.toBlob(done, "image/png"));
+        const img = new Image();
+        img.alt = "CV, page " + n;
+        img.decoding = "async";
+        img.src = URL.createObjectURL(blob);
+        sheet.appendChild(img);
+        canvas.width = canvas.height = 0;
       }
     </script>
   </main>
+  <div class="cv-backdrop" aria-hidden="true"></div>
+  <div class="cv-frame" aria-hidden="true"></div>
   <footer class="site-footer">
     John Kennedy Godoy · <a href="mailto:john.kennedy@colorado.edu">john.kennedy@colorado.edu</a>
   </footer>

@@ -45,14 +45,22 @@ main { padding-bottom: 24px; min-height: 60vh; animation: settle .6s ease both; 
 
 /* CV */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.cv-page { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 540px; }
-.cv-page > * { flex: none; width: 100%; }
-.cv-page main { flex: 1; min-height: 0; display: flex; padding-bottom: 0; }
-.cv-page .site-footer { padding-top: 20px; padding-bottom: 20px; }
-.pdf-pages { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); }
-.pdf-pages:focus { outline: none; }
-.pdf-pages canvas { display: block; width: 100%; height: auto; }
-.pdf-pages canvas + canvas { border-top: 1px solid var(--rule); }
+html:has(.cv-page) { overscroll-behavior-y: none; }
+.cv-page { --head-h: 178px; --foot-h: 62px; --frame-x: 32px; --frame-w: calc(100% - 64px); }
+.cv-page::before, .cv-page::after { content: ""; position: fixed; left: 0; right: 0; background: var(--paper); z-index: 1; }
+.cv-page::before { top: 0; height: var(--head-h); }
+.cv-page::after { bottom: 0; height: var(--foot-h); }
+.cv-page .site-header, .cv-page .site-footer { position: fixed; left: 0; right: 0; z-index: 2; }
+.cv-page .site-header { top: 0; }
+.cv-page .site-footer { bottom: 0; padding-top: 20px; padding-bottom: 20px; }
+.cv-page main { animation: none; min-height: 0; padding-top: var(--head-h); padding-bottom: var(--foot-h); }
+.cv-backdrop, .cv-frame { position: fixed; top: var(--head-h); bottom: var(--foot-h); left: var(--frame-x); width: var(--frame-w); pointer-events: none; }
+.cv-backdrop { background: #fff; z-index: -1; }
+.cv-frame { border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); z-index: 3; }
+.pdf-pages { min-height: 300px; }
+.pdf-pages .sheet { background: #fff; }
+.pdf-pages .sheet + .sheet { border-top: 1px solid var(--rule); }
+.pdf-pages img { display: block; width: 100%; height: 100%; }
 
 /* Documentary */
 .page-title + .video { margin-top: 28px; }
