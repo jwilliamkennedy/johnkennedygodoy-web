@@ -55,11 +55,10 @@ html:has(.cv-page) { overscroll-behavior-y: none; }
 .cv-page .site-footer { bottom: 0; padding-top: 20px; padding-bottom: 20px; }
 .cv-page main { animation: none; min-height: 0; padding-top: var(--head-h); padding-bottom: var(--foot-h); }
 .cv-backdrop, .cv-frame { position: fixed; top: var(--head-h); bottom: var(--foot-h); left: var(--frame-x); width: var(--frame-w); pointer-events: none; }
-.cv-backdrop { background: #fff; z-index: -1; }
+.cv-backdrop { background: #eeeeea; z-index: -1; }
 .cv-frame { border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); z-index: 3; }
-.pdf-pages { min-height: 300px; }
-.pdf-pages .sheet { background: #fff; }
-.pdf-pages .sheet + .sheet { border-top: 1px solid var(--rule); }
+.pdf-pages { min-height: 300px; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 26px 0; }
+.pdf-pages .sheet { width: min(100% - 52px, 760px); background: #fff; box-shadow: 0 0 0 1px rgba(29, 31, 33, .07), 0 2px 8px rgba(29, 31, 33, .05); }
 .pdf-pages img { display: block; width: 100%; height: 100%; }
 
 /* Documentary */
@@ -95,4 +94,6 @@ html:has(.cv-page) { overscroll-behavior-y: none; }
   .doc-text { display: block; }
   .doc-text img { margin: 0 0 20px; }
   .atlas-window { aspect-ratio: 4 / 5; }
+  .pdf-pages { gap: 12px; padding: 12px 0; }
+  .pdf-pages .sheet { width: calc(100% - 24px); }
 }
