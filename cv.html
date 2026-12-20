@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,300;1,6..12,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=20261219c">
+  <link rel="stylesheet" href="/style.css?v=20261219d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="cv-page">
   <header class="site-header">
     <a class="site-name" href="/">John Kennedy Godoy</a>
     <nav aria-label="Site">
@@ -42,7 +42,7 @@
     <script type="module">
       import * as pdfjs from "/vendor/pdfjs/pdf.min.mjs";
       pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
-      // A framed window the size of one page; scrolling inside it moves one page at a time.
+      // The CV scrolls inside a framed window; the site page itself stays one screen tall.
       const box = document.getElementById("cv-pages");
       const pdf = await pdfjs.getDocument("/assets/cv.pdf?v=20261219b").promise;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -56,30 +56,6 @@
         box.appendChild(canvas);
         await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
       }
-      // Mouse wheel and keys turn exactly one page; at the first and last page the site scrolls as usual.
-      const sheets = [...box.children];
-      const current = () => sheets.reduce((best, c, i) =>
-        Math.abs(c.offsetTop - box.offsetTop - box.scrollTop) < Math.abs(sheets[best].offsetTop - box.offsetTop - box.scrollTop) ? i : best, 0);
-      let busy = false;
-      const turn = dir => {
-        const to = current() + dir;
-        if (to < 0 || to >= sheets.length) return false;
-        if (!busy) {
-          busy = true;
-          box.scrollTo({ top: sheets[to].offsetTop - box.offsetTop, behavior: "smooth" });
-          setTimeout(() => { busy = false; }, 650);
-        }
-        return true;
-      };
-      box.addEventListener("wheel", e => {
-        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-        if (busy || Math.abs(e.deltaY) < 6) { if (busy) e.preventDefault(); return; }
-        if (turn(Math.sign(e.deltaY))) e.preventDefault();
-      }, { passive: false });
-      box.addEventListener("keydown", e => {
-        const dir = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 }[e.key];
-        if (dir && turn(dir)) e.preventDefault();
-      });
     </script>
   </main>
   <footer class="site-footer">

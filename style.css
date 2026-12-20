@@ -45,9 +45,14 @@ main { padding-bottom: 24px; min-height: 60vh; animation: settle .6s ease both; 
 
 /* CV */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pdf-pages { box-sizing: content-box; width: calc(min(100%, max(520px, (100vh - 40px) * 0.7727)) - 2px); width: calc(min(100%, max(520px, (100svh - 40px) * 0.7727)) - 2px); aspect-ratio: 612 / 792; margin: 0 auto; overflow-y: auto; scroll-snap-type: y mandatory; background: #fff; border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); }
-.pdf-pages:focus-visible { outline: 1px solid var(--accent); }
-.pdf-pages canvas { display: block; width: 100%; height: auto; scroll-snap-align: start; scroll-snap-stop: always; }
+.cv-page { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 540px; }
+.cv-page > * { flex: none; width: 100%; }
+.cv-page main { flex: 1; min-height: 0; display: flex; padding-bottom: 0; }
+.cv-page .site-footer { padding-top: 20px; padding-bottom: 20px; }
+.pdf-pages { flex: 1; min-height: 0; overflow-y: auto; background: #fff; border: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(29, 31, 33, .04), 0 8px 24px rgba(29, 31, 33, .05); }
+.pdf-pages:focus { outline: none; }
+.pdf-pages canvas { display: block; width: 100%; height: auto; }
+.pdf-pages canvas + canvas { border-top: 1px solid var(--rule); }
 
 /* Documentary */
 .page-title + .video { margin-top: 28px; }
